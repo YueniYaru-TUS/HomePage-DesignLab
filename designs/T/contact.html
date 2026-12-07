@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="企業・社会人・団体の方と、活動に関心のある学生の方へのご案内。"
+    />
+    <title>Contact｜∴やる</title>
+    <link rel="stylesheet" href="assets/site.css" />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="stylesheet" href="assets/content.css" />
+    <script src="assets/contact-preview.js" defer=""></script>
+  </head>
+  <body id="top" class="detail-page page-contact">
+    <div id="yt">
+      <a class="skip-link" href="#main-content">本文へ移動</a>
+      <header class="site-header">
+        <a href="index.html" class="logo" aria-label="∴やる ホーム">∴やる</a>
+        <nav class="site-nav" aria-label="メインナビゲーション">
+          <div class="nav-pages">
+            <a href="about.html">About</a>
+            <a href="activity.html">Activity</a>
+            <a href="works.html">Works</a>
+            <a href="news.html">News</a>
+          </div>
+          <a class="head-contact" href="contact.html" aria-current="page">Contact</a>
+        </nav>
+      </header>
+      <main id="main-content" tabindex="-1">
+        <header class="intro contact-intro wrap">
+          <p class="eyebrow">CONTACT</p>
+          <h1>交流・連携のご案内</h1>
+          <p class="lead">
+            活動を見てみたい学生の方も、経験を共有したい社会人の方も。参加・見学、企業や団体との交流・連携など、ご相談の内容に合った窓口をお選びください。
+          </p>
+          <nav class="contact-index" aria-label="ご案内の対象">
+            <a href="#partners">企業・社会人・団体の方へ <span aria-hidden="true">↓</span></a>
+            <a href="#students">学生の方へ <span aria-hidden="true">↓</span></a>
+          </nav>
+        </header>
+        <div class="contact-routes wrap">
+          <section id="partners" aria-labelledby="partners-title">
+            <p class="eyebrow">FOR PARTNERS</p>
+            <h2 id="partners-title">企業・社会人・団体の方へ</h2>
+            <p>
+              学生との交流や共同企画、登壇・講演、システム開発・DX・AI活用などのご相談を想定しています。
+            </p>
+            <a class="detail-link" href="works.html#circle-records">団体としての活動実績を見る</a
+            ><a
+              class="detail-link route-choice"
+              href="#contact-preview"
+              data-contact-choice="partner"
+              >企業・社会人・団体向けの入力例へ</a
+            >
+          </section>
+          <section id="students" aria-labelledby="students-title">
+            <p class="eyebrow">FOR STUDENTS</p>
+            <h2 id="students-title">学生の方へ</h2>
+            <p>参加・見学、入会、活動内容について知りたい学生の方へのご案内です。</p>
+            <a class="detail-link" href="activity.html">活動の内容を見る</a
+            ><a
+              class="detail-link route-choice"
+              href="#contact-preview"
+              data-contact-choice="student"
+              >学生向けの入力例へ</a
+            >
+          </section>
+        </div>
+        <section class="contact-preview wrap" id="contact-preview" aria-labelledby="preview-title">
+          <div class="preview-intro">
+            <p class="eyebrow">CONTACT</p>
+            <h2 id="preview-title">お問い合わせ</h2>
+            <p>参加・見学、交流・連携など、ご相談に合った種類を選んでください。</p>
+            <p class="muted">社会人・企業・団体の方に向けた公式メール窓口は準備中です。</p>
+          </div>
+          <div class="preview-body">
+            <p class="preview-notice" id="preview-notice">
+              <strong>入力・確認画面のプレビューです。</strong
+              ><br />入力内容は送信されません。確認にはサンプルの情報をご使用ください。
+            </p>
+            <noscript><p>入力欄の切り替えと入力確認にはJavaScriptが必要です。</p></noscript>
+            <form
+              id="contact-form"
+              method="dialog"
+              autocomplete="off"
+              aria-describedby="preview-notice"
+            >
+              <fieldset id="preview-fields" disabled="">
+                <fieldset class="preview-categories">
+                  <legend>お問い合わせの種類 <span class="required-note">必須</span></legend>
+                  <label
+                    ><input
+                      type="radio"
+                      name="category"
+                      value="student"
+                      required=""
+                    />学生・参加希望の方</label
+                  >
+                  <label
+                    ><input
+                      type="radio"
+                      name="category"
+                      value="partner"
+                      required=""
+                    />社会人・企業・団体の方</label
+                  >
+                  <label
+                    ><input
+                      type="radio"
+                      name="category"
+                      value="other"
+                      required=""
+                    />その他のお問い合わせ</label
+                  >
+                </fieldset>
+                <div class="preview-fields-grid">
+                  <label
+                    >お名前 <span class="required-note">必須</span
+                    ><input
+                      name="name"
+                      data-review-label="お名前"
+                      type="text"
+                      maxlength="100"
+                      required=""
+                  /></label>
+                  <label
+                    >メールアドレス <span class="required-note">必須</span
+                    ><input
+                      name="email"
+                      data-review-label="メールアドレス"
+                      type="email"
+                      maxlength="254"
+                      required=""
+                  /></label>
+                </div>
+                <fieldset
+                  class="preview-extra preview-fields-grid"
+                  data-route="student"
+                  aria-label="学生向けの入力項目"
+                  hidden=""
+                  disabled=""
+                >
+                  <label
+                    >学校名・所属 <span class="optional-note">任意</span
+                    ><input
+                      name="school"
+                      data-review-label="学校名・所属"
+                      type="text"
+                      maxlength="150"
+                  /></label>
+                  <label
+                    >相談内容の分類 <span class="optional-note">任意</span
+                    ><select name="student-topic" data-review-label="相談内容の分類">
+                      <option value="">選択してください</option>
+                      <option value="visit">活動への参加・見学</option>
+                      <option value="membership">入会についての相談</option>
+                      <option value="activities">活動内容についての質問</option>
+                      <option value="other">その他</option>
+                    </select></label
+                  >
+                </fieldset>
+                <fieldset
+                  class="preview-extra preview-fields-grid"
+                  data-route="partner"
+                  aria-label="社会人・企業・団体向けの入力項目"
+                  hidden=""
+                  disabled=""
+                >
+                  <label
+                    >所属・団体名 <span class="optional-note">任意</span
+                    ><input
+                      name="organization"
+                      data-review-label="所属・団体名"
+                      type="text"
+                      maxlength="150"
+                  /></label>
+                  <label
+                    >相談内容の分類 <span class="optional-note">任意</span
+                    ><select name="partner-topic" data-review-label="相談内容の分類">
+                      <option value="">選択してください</option>
+                      <option value="development">システム開発・DX・AI活用のご相談</option>
+                      <option value="talk">登壇・講演</option>
+                      <option value="exchange">学生との交流</option>
+                      <option value="project">イベント・共同企画</option>
+                      <option value="other">その他の連携・相談</option>
+                    </select></label
+                  >
+                </fieldset>
+                <label
+                  >メッセージ <span class="required-note">必須</span
+                  ><textarea
+                    name="message"
+                    maxlength="3000"
+                    rows="5"
+                    data-review-label="メッセージ"
+                    required=""
+                  ></textarea>
+                </label>
+                <button type="submit" class="preview-button">入力内容を確認する</button>
+              </fieldset>
+            </form>
+            <section id="contact-review" aria-labelledby="review-heading" hidden="">
+              <h3 id="review-heading" tabindex="-1">入力内容の確認</h3>
+              <dl class="fact-list" id="contact-review-values"></dl>
+              <p class="review-end">この画面でプレビューは終了です。入力内容は送信されません。</p>
+              <button id="contact-edit" type="button" class="preview-button">入力に戻る</button>
+            </section>
+          </div>
+        </section>
+      </main>
+      <footer class="site-footer">
+        <div class="footer-identity">
+          <a href="index.html" class="logo" aria-label="∴やる ホーム">∴やる</a>
+          <small>東京理科大学の学生を中心としたサークル<br />© ∴やる</small>
+        </div>
+        <nav aria-label="フッターナビゲーション">
+          <a href="about.html">About</a>
+          <a href="activity.html">Activity</a>
+          <a href="works.html">Works</a>
+          <a href="news.html">News</a>
+          <a href="contact.html" aria-current="page">Contact</a>
+        </nav>
+        <a href="#top" class="k top-link">ページ上部へ <span aria-hidden="true">↑</span></a>
+      </footer>
+    </div>
+  </body>
+</html>
