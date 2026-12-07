@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="∴やるのNews。イベント、活動記録、note記事の表示を確認する見本です。">
+  <title>News｜∴やる</title>
+  <link rel="stylesheet" href="q.css">
+  <link rel="stylesheet" href="q-content.css">
+  <script src="q.js" defer></script>
+  <script src="q-content.js" defer></script>
+</head>
+<body class="page-news" id="top">
+  <a class="skip" href="#main">本文へ移動</a>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="∴やる ホーム">∴やる</a>
+    <nav class="site-nav" aria-label="メインナビゲーション">
+        <a href="about.html">About</a>
+        <a href="activity.html">Activity</a>
+        <a href="works.html">Works</a>
+        <a href="news.html" aria-current="page">News</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+    <details class="mobile-menu">
+      <summary>メニュー</summary>
+      <nav aria-label="メインナビゲーション">
+        <a href="index.html">HOME</a>
+        <a href="about.html">About</a>
+        <a href="activity.html">Activity</a>
+        <a href="works.html">Works</a>
+        <a href="news.html" aria-current="page">News</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </details>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="detail-hero news-hero">
+      <div class="chapter k"><span>04 — NEWS / お知らせ</span></div>
+      <div class="news-masthead">
+        <h1 class="latin-display" lang="en">News.</h1>
+        <p class="body">イベントの開催案内、活動記録、noteの記事をお届けします。</p>
+      </div>
+    </section>
+    <section class="detail-section news-index" aria-labelledby="archive" id="news-preview">
+      <div class="news-preview-head"><h2 id="archive" tabindex="-1">お知らせ一覧</h2><p class="k">DESIGN SAMPLE / デザイン確認用</p></div>
+      <p class="body">以下は表示確認用のサンプル記事です。実際のお知らせや活動記録ではありません。</p>
+      <div class="news-controls" hidden>
+        <div class="news-filters" role="group" aria-label="カテゴリで絞り込む">
+          <button type="button" data-filter="all" aria-pressed="true">すべて</button>
+          <button type="button" data-filter="event" aria-pressed="false">EVENT</button>
+          <button type="button" data-filter="report" aria-pressed="false">REPORT</button>
+          <button type="button" data-filter="blog" aria-pressed="false">BLOG</button>
+        </div>
+        <label class="empty-preview"><input type="checkbox" id="empty-preview"> 空の状態を表示</label>
+        <p class="editorial-note" id="news-count" role="status">3件</p>
+      </div>
+      <div class="news-columns" aria-hidden="true"><span>日付</span><span>カテゴリ</span><span>タイトル</span></div>
+      <ul class="news-entries" aria-label="サンプル記事（公開日が新しい順）"><li class="news-entry" data-news-category="event">
+          <time datetime="2026-11-28">2026.11.28</time>
+          <span class="news-category">EVENT</span>
+          <div class="news-entry-copy">
+            <h3><a href="news-sample-reading.html">ビジネス書の輪読会のお知らせ</a></h3>
+            <p class="body">一冊のビジネス書を取り上げ、気になった箇所や疑問を参加者同士で持ち寄る輪読会の掲載例です。</p>
+            
+          </div>
+        </li><li class="news-entry" data-news-category="report">
+          <time datetime="2026-11-21">2026.11.21</time>
+          <span class="news-category">REPORT</span>
+          <div class="news-entry-copy">
+            <h3><a href="news-sample-workshop.html">予定を合わせる仕組みを考える</a></h3>
+            <p class="body">予定調整で起こる行き違いを題材に、意見交換の内容を写真や画面とともに紹介する活動記録の見本です。</p>
+            <figure class="work-image news-thumb"><img src="assets/achievements/scheduling-heatmap.webp" alt="曜日と時間帯ごとに参加可能な人数を色の濃さで示すヒートマップ" width="1400" height="816" loading="lazy" decoding="async"><figcaption>集計：曜日×時間帯ごとの参加可能人数をヒートマップで可視化</figcaption></figure>
+          </div>
+        </li><li class="news-entry" data-news-category="blog">
+          <time datetime="2026-11-14">2026.11.14</time>
+          <span class="news-category">BLOG</span>
+          <div class="news-entry-copy">
+            <h3><a href="news-sample-learning.html">学んだことを、自分の言葉で</a></h3>
+            <p class="body">知識や授業で得た視点を整理する読み物の紹介例です。見出し、紹介文、画像なしの紙面を確認できます。</p>
+            
+          </div>
+        </li></ul>
+      <div class="news-empty" hidden>
+        <p class="entry-lead">現在、掲載はありません。</p>
+        <p class="body">お知らせや活動記録を、順次掲載していきます。</p>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <a class="brand" href="index.html" aria-label="∴やる ホーム">∴やる</a>
+    <small>東京理科大学の学生を中心としたサークル<br>© ∴やる</small>
+    <a class="top-link k" href="#top">TOP <span aria-hidden="true">↑</span></a>
+  </footer>
+</body>
+</html>
