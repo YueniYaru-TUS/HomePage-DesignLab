@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="∴やるの活動やイベントに関するお知らせ。">
+  <title>News｜∴やる</title>
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/content.css">
+  <script src="assets/news-preview.js" defer></script>
+  
+</head>
+<body id="top">
+<div id="yu" class="page-news">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <header class="site-header">
+    <a href="index.html" class="logo" aria-label="∴やる ホーム">∴やる<small>YUENI YARU</small></a>
+    <nav aria-label="メインナビゲーション">
+      <a href="about.html">About</a>
+      <a href="activity.html">Activity</a>
+      <a href="works.html">Works</a>
+      <a href="news.html" aria-current="page">News</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <div class="news-layout">
+      <div class="news-masthead">
+        <p class="eyebrow">お知らせ</p>
+        <h1 class="page-title" lang="en">News.</h1>
+        <svg class="news-art" viewBox="0 0 400 160" aria-hidden="true">
+          <path d="M20 80H380" stroke="#323637" stroke-opacity=".42"/>
+          <circle cx="108" cy="80" r="39" fill="#314b50"/>
+          <circle cx="200" cy="80" r="39" fill="#9d4b3c"/>
+          <circle cx="292" cy="80" r="39" fill="#314b50"/>
+        </svg>
+      </div>
+      <section class="news-index" aria-labelledby="news-list">
+        <h2 id="news-list">お知らせ一覧</h2>
+        <p class="news-preview-note">デザイン確認用。掲載例には架空の記事を使用しています。</p>
+      <div class="news-categories" role="group" aria-label="お知らせのカテゴリ" hidden>
+        <button type="button" aria-pressed="true" data-filter="all">すべて</button><button type="button" aria-pressed="false" data-filter="event">イベント</button><button type="button" aria-pressed="false" data-filter="report">活動記録</button><button type="button" aria-pressed="false" data-filter="blog">note記事</button>
+      </div>
+      <p class="category-label" aria-live="polite" id="news-category">すべてのお知らせ</p>
+      <ol class="news-entries" id="news-entries">
+        <li data-news-category="event">
+          <article class="news-entry has-image">
+            <div class="news-entry-image"><img src="assets/news-preview.svg" alt="" width="480" height="270"></div>
+            <div><p class="news-meta"><time datetime="2026-12-05">2026.12.05</time>　イベント　<span>掲載例</span></p>
+            <h3><a class="news-title-link" href="news-learning-event.html">輪読会のお知らせ</a></h3><p>ビジネス書を題材に、気になった考え方を持ち寄って話し合う輪読会の案内例です。</p></div>
+          </article>
+        </li>
+<li data-news-category="report">
+          <article class="news-entry">
+            
+            <div><p class="news-meta"><time datetime="2026-11-26">2026.11.26</time>　活動記録　<span>掲載例</span></p>
+            <h3><a class="news-title-link" href="news-meetup-report.html">意見交換会の振り返り</a></h3><p>関心のあるテーマと最近の試行錯誤を共有したという想定の活動記録です。</p></div>
+          </article>
+        </li>
+      </ol>
+      <div class="news-empty" id="news-empty" hidden>
+        <p>このカテゴリに記事はありません。</p>
+        <p>掲載する記事がある場合は、ここに表示されます。</p>
+      </div>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <a href="index.html" class="logo" aria-label="∴やる ホーム">∴やる</a>
+    <small>東京理科大学 学生サークル<br>© ∴やる</small>
+    <a class="k" href="#top">TOP <span aria-hidden="true">↑</span></a>
+  </footer>
+</div>
+</body>
+</html>
