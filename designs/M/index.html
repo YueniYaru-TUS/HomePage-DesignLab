@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>∴やる｜M案 — 交わる、動き出す。</title>
+  <style>
+    body { margin: 0; }
+    body #yy-m .viewport {
+      height: 100vh;
+      height: 100dvh;
+      min-height: 0;
+      max-height: none;
+    }
+  </style>
+  <link rel="stylesheet" href="assets/common.css">
+  <script defer src="assets/common.js"></script>
+</head>
+<body>
+<div id="yy-m" class="home-page">
+<style>
+#yy-m{--paper:#f3f0e7;--ink:#202722;--lime:#d9e85b;--rust:#b84830;--line:rgba(32,39,34,.25);font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;color:var(--ink);background:var(--paper);font-size:14px;line-height:1.8;isolation:isolate}
+#yy-m *{box-sizing:border-box}
+#yy-m button,#yy-m a{font:inherit;color:inherit}
+#yy-m a{text-decoration:none}
+#yy-m button{cursor:pointer}
+#yy-m .viewport{height:740px;max-height:85vh;min-height:400px;overflow-y:auto;overflow-x:hidden;position:relative;scroll-behavior:smooth;background:var(--paper);scrollbar-width:thin;scrollbar-color:#949487 #f3f0e7}
+#yy-m .top{height:70px;position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 5%;gap:16px}
+#yy-m .logo{font-weight:900;font-size:25px;letter-spacing:-.09em;line-height:1;white-space:nowrap}
+#yy-m .logo small{font-size:8px;letter-spacing:.13em;display:block;margin-top:6px;font-family:Arial,sans-serif}
+#yy-m .nav{display:flex;align-items:center;gap:clamp(12px,2.4vw,32px)}
+#yy-m .nav a{font-family:Arial,sans-serif;font-size:10px;font-weight:600;letter-spacing:.03em;transition:color .2s}
+#yy-m .nav a:hover,#yy-m .nav a.active{color:var(--rust)}
+#yy-m .nav a:last-child{border-bottom:1px solid currentColor}
+#yy-m .menu{display:none;background:none;border:1px solid var(--line);padding:6px 12px;font-size:11px}
+#yy-m a:focus-visible,#yy-m button:focus-visible{outline:2px solid var(--rust);outline-offset:4px}
+#yy-m .hero{min-height:640px;position:relative;padding:48px 5% 32px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+#yy-m .eyebrow{font-family:Arial,sans-serif;font-weight:600;font-size:10px;letter-spacing:.14em;text-transform:uppercase;line-height:1.6}
+#yy-m .hero-top{display:flex;align-items:flex-start;justify-content:space-between;position:relative;z-index:3}
+#yy-m .hero-top .issue{text-align:right;font-size:10px}
+#yy-m .hero-copy{position:relative;z-index:2;padding:53px 0 36px;pointer-events:none}
+#yy-m .hero h1{font-weight:900;letter-spacing:-.10em;line-height:1.18;margin:0;font-size:clamp(46px,7.8vw,112px)}
+#yy-m .hero h1 span{display:block}
+#yy-m .hero h1 span:nth-child(2){margin-left:5%;color:var(--rust)}
+#yy-m .hero-sub{font-family:Arial,sans-serif;letter-spacing:-.025em;font-size:clamp(13px,1.8vw,23px);font-weight:600;margin-top:19px}
+#yy-m .hero-graphic{position:absolute;width:65%;height:auto;right:-12%;top:4%;z-index:0;overflow:visible;transform:translateY(calc(var(--hp,0)*48px)) rotate(calc(var(--hp,0)*8deg));transform-origin:54% 49%;pointer-events:none}
+#yy-m .hero-bottom{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;z-index:3;position:relative;border-top:1px solid var(--line);padding-top:20px}
+#yy-m .hero-bottom p{font-size:12px;line-height:1.9;margin:0;font-weight:600}
+#yy-m .scroll{display:flex;align-items:center;gap:10px;font-family:Arial,sans-serif;font-size:10px;font-weight:600;letter-spacing:.1em;white-space:nowrap}
+#yy-m .scroll i{width:35px;height:35px;border:1px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:17px;transition:transform .2s}
+#yy-m .scroll:hover i{transform:translateY(4px)}
+#yy-m .section-label{display:flex;align-items:center;gap:12px;font-family:Arial,sans-serif;font-size:11px;letter-spacing:.09em;font-weight:600}
+#yy-m .section-label b{font-size:17px;letter-spacing:-.05em}
+#yy-m .section-label::after{content:"";height:1px;width:54px;background:currentColor;opacity:.45}
+#yy-m .section-label small{font-family:inherit;font-size:10px;font-weight:400}
+#yy-m .stack{position:relative}
+#yy-m .about{padding:48px 5% 65px;background:var(--ink);color:var(--paper);position:sticky;top:70px;min-height:515px;overflow:hidden;z-index:1}
+#yy-m .about-content{position:relative;z-index:2;display:grid;grid-template-columns:1.1fr .9fr;gap:5%;align-items:end;padding:55px 0 20px}
+#yy-m .about h2{font-size:clamp(30px,5.4vw,76px);font-weight:800;line-height:1.32;letter-spacing:-.075em;margin:0}
+#yy-m .about h2 span{display:block;color:var(--lime)}
+#yy-m .about p{max-width:360px;font-size:13px;line-height:2.05;margin:0 0 10px}
+#yy-m .about-art{width:76%;height:auto;position:absolute;left:24%;bottom:-48%;opacity:.24;transform:translateY(calc(var(--ap,0)*-35px));pointer-events:none}
+#yy-m .about-foot{border-top:1px solid rgba(243,240,231,.3);padding-top:16px;margin-top:32px;display:flex;justify-content:space-between;align-items:center;font-family:Arial,sans-serif;font-size:10px;letter-spacing:.1em}
+#yy-m .about-foot .symbol{font-size:34px;line-height:1;color:var(--lime)}
+#yy-m .activity{background:var(--lime);position:relative;z-index:3;padding:48px 5% 70px;border-top:1px solid var(--ink);overflow:hidden}
+#yy-m .activity::before{content:"";position:absolute;right:-170px;top:-170px;width:360px;height:360px;border:1px solid rgba(32,39,34,.24);border-radius:50%;pointer-events:none}
+#yy-m .activity-intro{display:flex;justify-content:space-between;gap:30px;align-items:flex-end;margin:40px 0 55px}
+#yy-m .activity h2,#yy-m .works h2,#yy-m .news h2{margin:0;font-size:clamp(34px,5.7vw,76px);letter-spacing:-.08em;line-height:1.25;font-weight:850}
+#yy-m .activity-intro p{font-size:12px;max-width:265px;line-height:2;margin:0}
+#yy-m .activity-list{border-top:1px solid var(--ink);position:relative}
+#yy-m .act{border-bottom:1px solid var(--ink);display:grid;grid-template-columns:40px minmax(120px,1fr) minmax(140px,1fr) 104px;gap:16px;align-items:center;min-height:132px;padding:18px 0}
+#yy-m .act .num{font-family:Arial,sans-serif;font-size:12px}
+#yy-m .act h3{margin:0;font-size:clamp(25px,3.5vw,49px);line-height:1.2;letter-spacing:-.07em}
+#yy-m .act h3 small{display:block;font:600 10px/1.5 Arial,sans-serif;letter-spacing:.1em;margin-top:8px}
+#yy-m .act p{font-size:12px;line-height:1.85;margin:0}
+#yy-m .act svg{height:76px;width:100%;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+#yy-m .act:hover svg{transform:rotate(-8deg) scale(1.08)}
+#yy-m .activity-end{display:flex;justify-content:space-between;align-items:center;margin-top:35px;font-size:11px;font-weight:600}
+#yy-m .works{background:var(--paper);padding:58px 5% 70px;position:relative}
+#yy-m .works-top{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin:39px 0 32px}
+#yy-m .works-top p{font-size:12px;margin:0;max-width:240px}
+#yy-m .work-feature{display:grid;grid-template-columns:1.5fr .7fr;gap:5%;align-items:end}
+#yy-m .work-plate{background:var(--rust);color:var(--paper);aspect-ratio:1.42;position:relative;overflow:hidden;padding:4%;display:flex;flex-direction:column;justify-content:space-between;isolation:isolate}
+#yy-m .work-plate .plate-small{font-family:Arial,sans-serif;font-size:9px;letter-spacing:.15em;z-index:2;position:relative}
+#yy-m .work-plate strong{font:900 clamp(42px,7vw,95px)/.87 Arial,sans-serif;letter-spacing:-.085em;position:relative;z-index:2;display:block}
+#yy-m .work-plate svg{position:absolute;right:-12%;top:9%;height:92%;width:70%;z-index:1}
+#yy-m .work-info{padding-bottom:9px;border-bottom:1px solid var(--ink)}
+#yy-m .work-info .tag{font-family:Arial,sans-serif;font-size:9px;letter-spacing:.1em}
+#yy-m .work-info h3{font-size:22px;line-height:1.4;letter-spacing:-.05em;margin:12px 0}
+#yy-m .work-info p{font-size:12px;line-height:1.95;margin:0 0 24px}
+#yy-m .work-info small{font-size:10px;color:#615b4e}
+#yy-m .news{border-top:1px solid var(--ink);background:var(--paper);padding:42px 5% 65px;display:grid;grid-template-columns:.85fr 1.15fr;gap:8%;align-items:end}
+#yy-m .news h2{font-family:Arial,sans-serif;letter-spacing:-.065em;font-size:clamp(54px,8vw,108px);margin-top:20px;line-height:1}
+#yy-m .news-right{border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:25px 0;display:flex;justify-content:space-between;gap:20px;align-items:center}
+#yy-m .news-right p{font-size:12px;margin:0}
+#yy-m .news-right span{font:400 24px Arial,sans-serif}
+#yy-m .contact{background:var(--ink);color:var(--paper);position:relative;padding:45px 5% 65px;overflow:hidden;isolation:isolate}
+#yy-m .contact-art{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.65;pointer-events:none}
+#yy-m .contact h2{font-size:clamp(38px,7vw,98px);line-height:1.24;letter-spacing:-.085em;margin:50px 0 28px;font-weight:850;max-width:90%}
+#yy-m .contact h2 span{display:block;color:var(--lime)}
+#yy-m .contact-intro{max-width:410px;font-size:13px;margin:0 0 44px;line-height:2}
+#yy-m .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid rgba(243,240,231,.5);border-bottom:1px solid rgba(243,240,231,.5)}
+#yy-m .contact-grid article{padding:25px 22px 25px 0}
+#yy-m .contact-grid article+article{border-left:1px solid rgba(243,240,231,.5);padding:25px 0 25px 22px}
+#yy-m .contact-grid h3{font-size:19px;line-height:1.5;margin:10px 0}
+#yy-m .contact-grid p{font-size:12px;line-height:1.9;margin:0;max-width:240px}
+#yy-m .footer{background:var(--ink);color:var(--paper);padding:22px 5% 36px;border-top:1px solid rgba(243,240,231,.25);display:flex;align-items:center;justify-content:space-between;gap:16px}
+#yy-m .footer small{font:400 9px/1.6 Arial,sans-serif;letter-spacing:.06em}
+#yy-m .footer a{font-size:11px}
+#yy-m .reveal{opacity:1;transform:none}
+#yy-m .reveal.pending{opacity:0;transform:translateY(16px)}
+#yy-m .reveal.entered{opacity:1;transform:translateY(0);transition:opacity .68s ease,transform .75s cubic-bezier(.18,.76,.25,1)}
+#yy-m .hero-copy span{animation:yyM-enter .85s cubic-bezier(.18,.76,.25,1) both}
+#yy-m .hero-copy span:nth-child(2){animation-delay:.14s}
+@keyframes yyM-enter{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:620px){
+#yy-m .top{height:58px;padding:0 5%}
+#yy-m .nav{gap:12px}
+#yy-m .nav a{font-size:9px}
+#yy-m .hero{min-height:550px;padding-top:34px}
+#yy-m .hero-copy{padding-top:90px;padding-bottom:50px}
+#yy-m .hero h1{font-size:clamp(43px,9.5vw,64px)}
+#yy-m .hero-graphic{width:92%;right:-29%;top:10%}
+#yy-m .about{position:relative;top:auto;min-height:0;padding:35px 5% 45px}
+#yy-m .about-content{display:block;padding:38px 0 12px}
+#yy-m .about h2{margin-bottom:24px}
+#yy-m .about p{font-size:12px}
+#yy-m .about-art{width:120%;left:20%;bottom:-30%}
+#yy-m .activity{padding:35px 5% 45px}
+#yy-m .activity-intro{display:block;margin:34px 0}
+#yy-m .activity-intro p{margin:18px 0 0}
+#yy-m .act{grid-template-columns:25px 1fr 68px;column-gap:10px;row-gap:8px;min-height:120px}
+#yy-m .act h3{font-size:30px;grid-column:2}
+#yy-m .act p{grid-column:2;grid-row:2;font-size:11px}
+#yy-m .act svg{grid-column:3;grid-row:1/3;height:66px}
+#yy-m .works{padding:40px 5% 48px}
+#yy-m .works-top{display:block;margin:32px 0 24px}
+#yy-m .works-top p{margin-top:12px}
+#yy-m .work-feature{grid-template-columns:1fr;gap:23px}
+#yy-m .work-plate strong{font-size:clamp(48px,12vw,78px)}
+#yy-m .news{display:block;padding:36px 5% 45px}
+#yy-m .news-right{margin-top:25px}
+#yy-m .contact{padding:36px 5% 48px}
+#yy-m .contact h2{margin-top:42px;max-width:100%}
+#yy-m .contact-grid{grid-template-columns:1fr}
+#yy-m .contact-grid article+article{border-left:0;border-top:1px solid rgba(243,240,231,.5);padding:23px 0}
+}
+@media(max-width:400px){
+#yy-m .menu{display:block}
+#yy-m .nav{display:none;position:absolute;top:58px;left:0;right:0;flex-direction:column;align-items:stretch;background:var(--paper);padding:10px 5% 20px;border-bottom:1px solid var(--ink)}
+#yy-m .nav.open{display:flex}
+#yy-m .nav a{font-size:13px;padding:9px 0}
+#yy-m .nav a:last-child{border:0}
+#yy-m .hero h1{font-size:clamp(36px,10.5vw,48px)}
+#yy-m .hero-bottom p{font-size:11px}
+#yy-m .scroll{font-size:0}
+#yy-m .footer .logo{font-size:21px}
+}
+@media(prefers-reduced-motion:reduce){
+#yy-m *,#yy-m *::before,#yy-m *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+#yy-m .about{position:relative;top:auto}
+#yy-m .hero-graphic,#yy-m .about-art{transform:none!important}
+#yy-m .reveal.pending{opacity:1;transform:none}
+}
+</style>
+<div class="viewport" tabindex="0" aria-label="∴やる サイト本文">
+<header class="top">
+<a href="index.html" class="logo" aria-current="page" aria-label="∴やる HOME">∴やる<small aria-hidden="true">YUENI YARU</small></a>
+<button type="button" class="menu" aria-expanded="false" aria-controls="site-nav" aria-label="メニューを開く">MENU ＋</button>
+<nav id="site-nav" class="nav" aria-label="サイト内ナビゲーション">
+<a href="about.html">About</a>
+<a href="activity.html">Activity</a>
+<a href="works.html">Works</a>
+<a href="news.html">News</a>
+<a href="contact.html">Contact <span aria-hidden="true">↗</span></a>
+</nav>
+</header>
+<main>
+<section class="hero" id="m-home" tabindex="-1">
+<svg class="hero-graphic" viewBox="0 0 600 600" aria-hidden="true">
+<defs><pattern id="m-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><line x1="0" y1="0" x2="0" y2="8" stroke="#202722" stroke-width="1" opacity=".28"/></pattern></defs>
+<circle cx="310" cy="285" r="265" fill="none" stroke="#202722" stroke-width=".9" stroke-dasharray="2 7" opacity=".5"/>
+<path d="M330 100 L119 445 L515 411 Z" fill="none" stroke="#202722" stroke-width="1.2" opacity=".43"/>
+<circle cx="330" cy="101" r="110" fill="#d9e85b"/>
+<circle cx="126" cy="426" r="133" fill="url(#m-hatch)" stroke="#202722" stroke-width="1.2"/>
+<circle cx="515" cy="412" r="161" fill="#202722"/>
+<circle cx="515" cy="412" r="113" fill="none" stroke="#d9e85b" stroke-width="1.2"/>
+<circle cx="515" cy="412" r="77" fill="none" stroke="#d9e85b" stroke-width=".8"/>
+<circle cx="515" cy="412" r="17" fill="#d9e85b"/>
+<path d="M330 101 L515 412" fill="none" stroke="#b84830" stroke-width="2"/>
+<circle cx="416" cy="246" r="6" fill="#b84830"/>
+<g fill="#202722" font-family="Arial" font-size="10" letter-spacing="2"><text x="312" y="105">01</text><text x="132" y="430">02</text><text x="386" y="236">CONNECT</text></g>
+</svg>
+<div class="hero-top">
+<span class="eyebrow">Tokyo University of Science<br>Student community</span>
+<span class="eyebrow issue">Ideas in motion.<br>∵ → ∴</span>
+</div>
+<div class="hero-copy">
+<h1><span>交わる、</span><span>動き出す。</span></h1>
+<div class="hero-sub">Different minds. New beginnings.</div>
+</div>
+<div class="hero-bottom">
+<p>起業・ビジネス・経営をきっかけに。<br>学び、考え、行動する学生の交流の場。</p>
+<a class="scroll" href="#m-about" data-target="m-about" aria-label="スクロールして理念へ">SCROLL TO EXPLORE <i aria-hidden="true">↓</i></a>
+</div>
+</section>
+<div class="stack">
+<section class="about" id="m-about" tabindex="-1">
+<svg class="about-art" viewBox="0 0 620 460" aria-hidden="true">
+<g fill="none" stroke="#d9e85b" stroke-width="1"><circle cx="340" cy="205" r="180"/><circle cx="205" cy="205" r="180"/><circle cx="272" cy="310" r="180"/><path d="M0 205 H620 M272 0 V460" stroke-dasharray="4 5"/></g>
+</svg>
+<div class="section-label"><b>01</b> About <small>理念</small></div>
+<div class="about-content">
+<h2 class="reveal">一人では、<br>見えないこと。<span>一緒だから、<br>できること。</span></h2>
+<div class="reveal">
+<p>違う興味、違う経験、違う得意分野。<br>それぞれが持っているものを、持ち寄る。</p>
+<p>すでに挑戦している人も、これから始める人も。対話を通じて学び合い、新しい一歩を踏み出す。そんな場所を目指しています。</p>
+</div>
+</div>
+<div class="about-foot"><span>THEREFORE, WE DO.</span><a class="detail-link" href="about.html">Aboutへ <span aria-hidden="true">↗</span></a><span class="symbol">∴</span></div>
+</section>
+<section class="activity" id="m-activity">
+<div class="section-label"><b>02</b> Activity <small>活動</small></div>
+<div class="activity-intro">
+<h2 class="reveal">考えたことを、<br>その先へ。</h2>
+<p class="reveal">関心や経験に合わせて関わりながら、学びを実践につなげていく。</p>
+</div>
+<div class="activity-list">
+<article class="act reveal">
+<span class="num">01 /</span>
+<h3>学ぶ。<small>LEARNING</small></h3>
+<p>起業やビジネス、経営について、互いの知識や関心を持ち寄る。</p>
+<svg viewBox="0 0 100 90" aria-hidden="true"><g fill="none" stroke="#202722" stroke-width="1.3"><path d="M18 19 L50 12 L82 19 V72 L50 65 L18 72Z M50 12V65 M25 31L43 27 M25 40L43 36 M25 49L43 45 M57 27L75 31 M57 36L75 40 M57 45L75 49"/><path d="M12 26 V80 L50 72 L88 80 V26"/></g><circle cx="50" cy="12" r="4" fill="#202722"/></svg>
+</article>
+<article class="act reveal">
+<span class="num">02 /</span>
+<h3>つながる。<small>MEET UP</small></h3>
+<p>異なる視点を持つ学生や、経験のある人との交流から刺激を得る。</p>
+<svg viewBox="0 0 100 90" aria-hidden="true"><g fill="none" stroke="#202722" stroke-width="1.3"><circle cx="50" cy="23" r="18"/><circle cx="31" cy="55" r="18"/><circle cx="69" cy="55" r="18"/><path d="M50 23 L31 55 L69 55Z" stroke-dasharray="3 3"/></g><circle cx="50" cy="23" r="3.5" fill="#202722"/><circle cx="31" cy="55" r="3.5" fill="#202722"/><circle cx="69" cy="55" r="3.5" fill="#202722"/></svg>
+</article>
+<article class="act reveal">
+<span class="num">03 /</span>
+<h3>試す。<small>TRY</small></h3>
+<p>企画や制作などを通じて、アイデアを実際の行動へとつなげる。</p>
+<svg viewBox="0 0 100 90" aria-hidden="true"><g fill="none" stroke="#202722" stroke-width="1.3"><path d="M16 70 L80 14 M47 14H80V47"/><path d="M16 38V70H48 M18 56L59 15" stroke-dasharray="3 4"/><circle cx="16" cy="70" r="8"/><circle cx="80" cy="14" r="8"/></g></svg>
+</article>
+</div>
+<div class="activity-end"><span>関わり方は、一つではない。</span><a class="detail-link" href="activity.html">Activityへ <span aria-hidden="true">↗</span></a></div>
+</section>
+</div>
+<section class="works" id="m-works">
+<div class="section-label"><b>03</b> Achievements <small>実績</small></div>
+<div class="works-top">
+<h2 class="reveal">形にしたもの。</h2>
+<p class="reveal">メンバーによる制作や挑戦、サークルの活動実績を紹介します。</p>
+</div>
+<div class="work-feature">
+<div class="work-plate reveal" aria-label="成果物掲載領域のデザイン見本">
+<span class="plate-small">YUENI YARU / PROJECT ARCHIVE</span>
+<svg viewBox="0 0 260 290" aria-hidden="true"><g fill="none" stroke="#f3f0e7" stroke-width="1.2" opacity=".85"><path d="M130 9 L252 80 V218 L130 289 L8 218 V80Z"/><path d="M130 9 V149 L252 218 M8 80 L130 149 L252 80 M130 149V289"/><path d="M130 47 L219 99 V199 L130 251 L41 199 V99Z"/><path d="M130 85 L186 117 V181 L130 213 L74 181 V117Z"/></g><circle cx="130" cy="149" r="6" fill="#d9e85b"/></svg>
+<strong>IDEAS<br>INTO<br>ACTION.</strong>
+<span class="plate-small">FIG. 01 — VISUAL PLACEHOLDER</span>
+</div>
+<div class="work-info reveal">
+<span class="tag">PROJECT ARCHIVE</span>
+<h3>メンバーの制作・分析。</h3>
+<p>業務システム、データ分析、Web制作など。メンバーが個人やチームで手がけた取り組みを紹介します。</p>
+<small>※ 左の図版はデザイン確認用です。実際の成果物ではありません。</small>
+<a class="detail-link" href="works.html">Worksへ <span aria-hidden="true">↗</span></a>
+</div>
+</div>
+</section>
+<section class="news" id="m-news">
+<div>
+<div class="section-label"><b>04</b> お知らせ</div>
+<h2 class="reveal">News.</h2>
+</div>
+<div class="news-right reveal"><p>活動やイベントに関する情報をお知らせします。</p><a class="detail-link" href="news.html">Newsへ <span aria-hidden="true">↗</span></a></div>
+</section>
+<section class="contact" id="m-contact">
+<svg class="contact-art" viewBox="0 0 900 650" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#d9e85b" stroke-width="1.2" opacity=".33"><circle cx="860" cy="250" r="290"/><circle cx="860" cy="250" r="220"/><circle cx="860" cy="250" r="150"/><path d="M900 250H540 M860 0V650" stroke-dasharray="4 6"/></g><circle cx="860" cy="250" r="65" fill="#d9e85b" opacity=".5"/></svg>
+<div class="section-label"><b>05</b> Contact <small>交流・連携</small></div>
+<h2 class="reveal">次の一歩を、<span>一緒に。</span></h2>
+<p class="contact-intro reveal">学生同士の交流だけでなく、企業・社会人・外部団体との新しいつながりも大切にしています。</p>
+<div class="contact-grid reveal">
+<article><div class="eyebrow">For partners</div><h3>企業・社会人・団体の方へ</h3><p>交流・共同企画などのご相談。受付は準備中です。</p></article>
+<article><div class="eyebrow">For students</div><h3>学生の方へ</h3><p>活動への参加・見学に関心のある方へ。受付は準備中です。</p></article>
+</div>
+<a class="detail-link" href="contact.html">Contactへ <span aria-hidden="true">↗</span></a>
+</section>
+</main>
+<footer class="footer">
+<a class="logo" href="index.html" aria-label="∴やる HOME">∴やる<small aria-hidden="true">YUENI YARU</small></a>
+<small>東京理科大学 学生サークル<br>© ∴やる</small>
+<a class="back-top" href="#m-home">Back to top ↑</a>
+</footer>
+</div>
+<script>
+(()=>{
+const root=document.getElementById('yy-m');
+const vp=root.querySelector('.viewport');
+const header=root.querySelector('.top');
+const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+const hero=root.querySelector('.hero');
+const about=root.querySelector('.about');
+let raf=0;
+function jump(id){
+ const el=root.querySelector('#'+id);
+ if(!el)return;
+ // Sticky About is reached through its normal-flow wrapper.
+ const pos=root.querySelector('.stack').getBoundingClientRect().top-vp.getBoundingClientRect().top+vp.scrollTop-header.offsetHeight;
+ el.focus({preventScroll:true});
+ vp.scrollTo({top:Math.max(0,pos),behavior:reduced.matches?'auto':'smooth'});
+}
+root.querySelector('.scroll').addEventListener('click',e=>{
+ if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+ e.preventDefault();
+ jump('m-about');
+});
+const clamp=(v)=>Math.max(0,Math.min(1,v));
+function update(){
+ const h=vp.getBoundingClientRect().top;
+ if(!reduced.matches){
+ hero.style.setProperty('--hp',clamp((h-hero.getBoundingClientRect().top)/hero.offsetHeight));
+ about.style.setProperty('--ap',clamp((h+vp.clientHeight-about.getBoundingClientRect().top)/(vp.clientHeight+about.offsetHeight)));
+ }
+ raf=0;
+}
+vp.addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(update)},{passive:true});
+window.addEventListener('resize',update);
+if('IntersectionObserver' in window&&!reduced.matches){
+ const observer=new IntersectionObserver(entries=>{
+ entries.forEach(e=>{
+ if(e.isIntersecting){e.target.classList.remove('pending');e.target.classList.add('entered');observer.unobserve(e.target)}
+ })
+ },{root:vp,threshold:0.08});
+ root.querySelectorAll('.reveal').forEach(el=>{
+ if(el.getBoundingClientRect().top>=vp.getBoundingClientRect().bottom+20){el.classList.add('pending');observer.observe(el)}
+ });
+ reduced.addEventListener('change',()=>{if(reduced.matches){observer.disconnect();root.querySelectorAll('.pending').forEach(el=>el.classList.remove('pending'))}});
+}
+update();
+})();
+</script>
+</div>
+</body>
+</html>

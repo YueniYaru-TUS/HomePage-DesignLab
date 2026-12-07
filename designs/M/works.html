@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Works｜∴やる</title>
+  <link rel="stylesheet" href="assets/common.css">
+  <link rel="stylesheet" href="assets/details.css">
+  <script defer src="assets/common.js"></script>
+  <script defer src="assets/details.js"></script>
+</head>
+<body>
+<div id="yy-m" class="detail-page works-page">
+<div class="viewport" tabindex="0" aria-label="∴やる サイト本文">
+<header class="top">
+<a href="index.html" class="logo" aria-label="∴やる HOME">∴やる<small aria-hidden="true">YUENI YARU</small></a>
+<button type="button" class="menu" aria-expanded="false" aria-controls="site-nav" aria-label="メニューを開く">MENU ＋</button>
+<nav id="site-nav" class="nav" aria-label="サイト内ナビゲーション">
+<a href="about.html">About</a>
+<a href="activity.html">Activity</a>
+<a href="works.html" aria-current="page">Works</a>
+<a href="news.html">News</a>
+<a href="contact.html">Contact <span aria-hidden="true">↗</span></a>
+</nav>
+</header>
+<main id="page-top" tabindex="-1">
+<section class="works-opening pad">
+  <p class="section-name">Works <span>制作・実績</span></p>
+  <div class="split-heading">
+    <h1 class="display-ja">形にしたもの。</h1>
+    <p class="lead">所属メンバーが個人やチームで取り組んだ開発・分析・受賞と、∴やるとしての活動記録を分けて紹介します。</p>
+  </div>
+</section>
+<div class="archive-grid pad">
+  <section class="archive-entry">
+    <div class="archive-plate member-plate motion-figure" aria-hidden="true">
+      <svg viewBox="0 0 500 240">
+        <defs><pattern id="works-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><path d="M0 0V8" stroke="var(--paper)" stroke-opacity=".65"/></pattern></defs>
+        <path d="M0 120H500M250 0V240" class="diagram-guide"/>
+        <g class="settle">
+          <circle cx="250" cy="120" r="89" fill="none" stroke="var(--paper)"/>
+          <circle cx="190" cy="120" r="70" fill="url(#works-hatch)" stroke="var(--paper)"/>
+          <circle cx="310" cy="120" r="70" fill="none" stroke="var(--paper)"/>
+          <circle cx="250" cy="120" r="9" fill="var(--lime)"/>
+        </g>
+      </svg>
+    </div>
+    <h2>メンバーの制作</h2>
+    <p>所属メンバーが個人またはチームで手がけた制作・分析を紹介します。</p>
+    <p class="archive-status"><a class="detail-link" href="#projects">制作・分析の一覧へ <span aria-hidden="true">↓</span></a></p>
+  </section>
+  <section class="archive-entry">
+    <div class="archive-plate circle-plate motion-figure" aria-hidden="true">
+      <svg viewBox="0 0 500 240">
+        <path d="M0 120H500M250 0V240" class="diagram-guide"/>
+        <g class="settle">
+          <path d="M250 57 183 169H317Z" fill="none" stroke="var(--ink)"/>
+          <circle cx="250" cy="57" r="38" fill="none" stroke="var(--ink)"/>
+          <circle cx="183" cy="169" r="38" fill="none" stroke="var(--ink)"/>
+          <circle cx="317" cy="169" r="38" fill="none" stroke="var(--ink)"/>
+          <circle cx="250" cy="57" r="5" fill="var(--ink)"/><circle cx="183" cy="169" r="5" fill="var(--ink)"/><circle cx="317" cy="169" r="5" fill="var(--ink)"/>
+          <circle cx="250" cy="130" r="9" fill="var(--rust)"/>
+        </g>
+      </svg>
+    </div>
+    <h2>団体の実績</h2>
+    <p>サークルとして実施した企画や活動の記録を掲載する欄です。</p>
+    <p class="archive-status"><span aria-hidden="true">—</span> 掲載中の団体実績はありません</p>
+  </section>
+</div>
+<section class="archive-projects pad" id="projects" aria-labelledby="projects-title">
+  <h2 id="projects-title">制作・分析の一覧</h2>
+    <ul class="archive-records">
+      <li>
+        <p class="archive-kind">業務システム</p>
+        <h3>学習塾向け業務管理システム</h3>
+        <p>席やコマごとの授業割当、生徒・講師情報、欠席・振替申請を一元管理。管理者が振替候補を確認し、承認・却下できるようにしています。</p>
+        <div class="project-gallery">
+          <figure>
+            <img src="assets/achievements/tutoring-schedule.webp" width="1600" height="776" alt="席とコマごとに授業の割当を表示するスケジュール画面" loading="lazy" decoding="async">
+            <figcaption>席・コマ別の週間スケジュール</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/achievements/tutoring-approval.webp" width="1600" height="749" alt="生徒・保護者から提出された振替申請を一覧で承認する画面" loading="lazy" decoding="async">
+            <figcaption>振替申請の承認画面</figcaption>
+          </figure>
+        </div>
+        <p class="quiet">画面内の氏名はすべて表示用のサンプルデータです。</p>
+      </li>
+      <li>
+        <p class="archive-kind">Webアプリ</p>
+        <h3>組織向けスケジュール管理システム</h3>
+        <p>メンバーが週間カレンダーで空き時間を登録。曜日と時間帯ごとの参加可能人数を集計し、ヒートマップで日程調整を支援します。</p>
+        <div class="project-gallery">
+          <figure>
+            <img src="assets/achievements/scheduling-heatmap.webp" width="1400" height="816" alt="曜日と時間帯ごとに参加可能な人数を色の濃さで示すヒートマップ" loading="lazy" decoding="async">
+            <figcaption>時間帯ごとの参加可能人数</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/achievements/scheduling-availability.webp" width="1400" height="1089" alt="週間カレンダー上で授業時間と空き時間を登録する画面" loading="lazy" decoding="async">
+            <figcaption>週間カレンダーでの空き時間登録</figcaption>
+          </figure>
+        </div>
+      </li>
+      <li>
+        <p class="archive-kind">分析・事業提案</p>
+        <h3>AI・データ分析を活用した経営改善提案</h3>
+        <p>GCI 2026 Summerの最終課題。想定企業の従業員1,470人分のデータから離職リスクを分析し、改善策と費用対効果をシミュレーションしました。</p>
+        <p class="project-findings">予測モデルのROC-AUCは5分割交差検証で平均0.8273。離職防止率を10％と仮定した試算では、リスク上位20％を支援する条件で純便益が約1,900万円となりました。</p>
+      </li>
+      <li>
+        <p class="archive-kind">Web制作・受賞</p>
+        <h3>海水淡水化完遂計画</h3>
+        <p>水資源と海水淡水化を題材に、情報設計からスマートフォン対応まで手がけたチーム制作。全国中学高校Webコンテストで全国1位、プラチナ賞・文部科学大臣賞を受賞しました。</p>
+        <div class="project-gallery project-gallery--devices">
+          <figure>
+            <img src="assets/achievements/webcontest-desktop.webp" width="1600" height="981" alt="水滴をモチーフにした立体的なビジュアルを配置したWebサイトのトップページ（PC表示）" loading="lazy" decoding="async">
+            <figcaption>PC画面</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/achievements/webcontest-mobile.webp" width="690" height="1276" alt="同じWebサイトのスマートフォン表示" loading="lazy" decoding="async">
+            <figcaption>スマートフォン画面</figcaption>
+          </figure>
+        </div>
+      </li>
+    </ul>
+    <div class="related-links member-links">
+      <a class="detail-link" href="#expertise">専門講座の修了実績 <span aria-hidden="true">↓</span></a>
+      <a class="detail-link" href="#experience">コンペ・実務経験 <span aria-hidden="true">↓</span></a>
+    </div>
+</section>
+<div class="archive-background pad">
+  <section id="expertise" aria-labelledby="expertise-title">
+    <h2 id="expertise-title">専門講座の修了実績</h2>
+    <p>所属メンバーが個人で修了した、AI・データサイエンス分野の講座です。</p>
+    <ul class="archive-records">
+      <li><p class="archive-kind"><time datetime="2026-09">2026.09</time> 修了</p><h3>GCI 2026 Summer（Advanced）</h3><p>グローバル消費インテリジェンス寄附講座</p></li>
+      <li><p class="archive-kind"><time datetime="2026-10">2026.10</time> 修了</p><h3>Deep Learning 応用講座 2026 Summer</h3><p>深層生成モデル</p></li>
+      <li><p class="archive-kind"><time datetime="2026-07">2026.07</time> 修了</p><h3>Deep Learning 基礎講座 2026 Spring</h3><p>深層学習の基礎と実装</p></li>
+      <li><p class="archive-kind"><time datetime="2026-09">2026.09</time> 修了</p><h3>Physical AI 基礎編 2026</h3><p>Physical AIの基礎</p></li>
+      <li><p class="archive-kind"><time datetime="2026-04">2026.04</time> 修了</p><h3>AI Business Insights 2026</h3><p>AIの経営活用</p></li>
+      <li><p class="archive-kind"><time datetime="2026-04">2026.04</time> 修了</p><h3>GCIベーシック 2026 Winter</h3><p>データサイエンス入門</p></li>
+    </ul>
+  </section>
+  <section id="experience" aria-labelledby="experience-title">
+    <h2 id="experience-title">コンペ・実務経験</h2>
+    <p>所属メンバーが個人やチームで経験した取り組みです。</p>
+    <ul class="archive-records">
+      <li><h3>GCI 2026 Summer 最終課題コンペティション</h3><p>NFL Draftを題材とした予測コンペで上位約17％。AUCは0.8336でした。</p></li>
+      <li><h3>IT企業でのインターン</h3><p>IT企業でのインターンシップを通じ、企業の業務を経験しました。</p></li>
+      <li><h3>AI・機械学習の学習と開発</h3><p>専門講座で学び、予測モデルの構築やデータ分析に取り組みました。</p></li>
+      <li><h3>チームでの開発</h3><p>Webサイトや業務システムを、チームで企画から公開まで進めた経験があります。</p></li>
+    </ul>
+  </section>
+</div>
+<div class="archive-end pad">
+  <p class="quiet">作品画像は各制作物の画面です。</p>
+  <a class="detail-link" href="activity.html">活動を見る <span aria-hidden="true">↗</span></a>
+</div>
+</main>
+<footer class="footer">
+<a class="logo" href="index.html" aria-label="∴やる HOME">∴やる<small aria-hidden="true">YUENI YARU</small></a>
+<small>東京理科大学 学生サークル<br>© ∴やる</small>
+<a class="back-top" href="#page-top">Back to top ↑</a>
+</footer>
+</div>
+</div>
+</body>
+</html>
