@@ -1,0 +1,72 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Contact — 交流・連携 | ∴やる</title><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="content.css"><script src="contact.js" defer></script><script src="site.js" defer></script></head><body><div id="ys"><div class="view" tabindex="0" aria-label="サイト閲覧領域"><header id="top"><a class="logo" href="index.html">∴やる<small>YUENI YARU</small></a><button class="menu" aria-expanded="false" aria-controls="site-nav">MENU ＋</button><nav id="site-nav" aria-label="サイト内ナビゲーション"><a href="about.html">About</a><a href="activity.html">Activity</a><a href="works.html">Works</a><a href="news.html">News</a><a href="contact.html" aria-current="page">Contact ↗</a></nav></header><main class="detail contact-detail"><section class="detail-hero yellow"><div class="crumb"><a href="index.html">HOME</a><span aria-hidden="true">/</span><span>CONTACT</span></div><div class="label"><b>05</b> CONTACT / 交流・連携</div><div class="giant" aria-hidden="true">∴</div><h1>この机に、<span>新しいアイデアを。</span></h1><p class="body">活動を見てみたい学生の方も、経験を共有したい社会人の方も。参加・見学、企業や団体との交流・連携など、ご相談の内容に合った窓口をお選びください。</p></section><section class="section gridpaper"><div class="label"><b>01</b> GET IN TOUCH / ご相談</div><h2 style="margin:28px 0">それぞれの入口から。</h2><div class="contact-paths"><article class="paper-note reveal"><i class="pin"></i><span class="k">FOR PARTNERS / 01</span><h3>企業・社会人・<br>団体の方へ</h3><p>学生との交流、登壇・講演、イベント・共同企画、システム開発・DX・AI活用などのご相談を想定しています。</p><div class="tagline"><a href="#contact-preview" data-contact-choice="partner">この窓口の入力画面を見る ↗</a></div></article><article class="paper-note yellow reveal"><i class="pin"></i><span class="k">FOR STUDENTS / 02</span><h3>学生の方へ</h3><p>活動への参加・見学、入会や活動内容についてのご相談を想定しています。</p><div class="tagline"><a href="#contact-preview" data-contact-choice="student">この窓口の入力画面を見る ↗</a></div></article></div></section><section class="section blue-section"><div class="split"><div><div class="label"><b>02</b> INFORMATION / 受付状況</div><h2>お問い合わせ<br><span>準備中。</span></h2></div><div class="prose"><p>正式な連絡先や受付方法は、決まり次第ご案内します。現在この試作サイトからお問い合わせを送信することはできません。</p><a class="more" href="news.html">お知らせを見る<span aria-hidden="true">↗</span></a></div></div></section><section class="section paper-rule gridpaper contact-preview" id="contact-preview"><div class="contact-preview-intro"><div class="label"><b>03</b> FORM PREVIEW / 入力画面</div><h2>お問い合わせ</h2><p class="prose">活動について知りたいことや、一緒に取り組んでみたいことをお聞かせください。社会人・企業・団体の方に向けた公式メール窓口は準備中です。</p></div><div class="notice-paper"><div id="contact-notice" class="form-notice"><strong>お問い合わせの受付は準備中です。</strong><p>入力・確認画面の見本です。このフォームから送信はできません。</p></div><noscript><p>入力項目の切り替えと確認画面の表示にはJavaScriptが必要です。</p></noscript><form id="contact-form" method="dialog" aria-describedby="contact-notice" novalidate>
+        <fieldset class="contact-form-fields" disabled><legend class="visually-hidden">入力項目</legend>
+          <fieldset class="contact-type" aria-describedby="contact-type-hint contact-type-error">
+            <legend>お問い合わせの種類 <span class="contact-required">必須</span></legend>
+            <div class="contact-options">
+              <label class="contact-option"><input type="radio" name="category" value="student" aria-describedby="contact-type-error" required><span>学生・参加希望の方</span></label>
+              <label class="contact-option"><input type="radio" name="category" value="partner" aria-describedby="contact-type-error" required><span>社会人・企業・団体の方</span></label>
+              <label class="contact-option"><input type="radio" name="category" value="other" aria-describedby="contact-type-error" required><span>その他のお問い合わせ</span></label>
+            </div>
+            <p class="contact-error" id="contact-type-error"></p>
+            <p class="contact-hint" id="contact-type-hint" aria-live="polite">種類を選ぶと、ご相談に合った項目が表示されます。</p>
+          </fieldset>
+          <div class="contact-fields">
+            <div class="contact-field">
+              <label for="contact-name">お名前 <span class="contact-required">必須</span></label>
+              <input id="contact-name" name="name" type="text" autocomplete="name" maxlength="100" required aria-describedby="contact-name-error">
+              <p class="contact-error" id="contact-name-error"></p>
+            </div>
+            <div class="contact-field">
+              <label for="contact-email">メールアドレス <span class="contact-required">必須</span></label>
+              <input id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="contact-email-error">
+              <p class="contact-error" id="contact-email-error"></p>
+            </div>
+          </div>
+          <fieldset class="contact-fields contact-extra" data-contact-category="student" aria-label="学生の方のご相談" hidden disabled>
+            <div class="contact-field">
+              <label for="contact-school">学校名・所属 <span class="contact-optional">任意</span></label>
+              <input id="contact-school" name="school" type="text" autocomplete="organization" maxlength="150" aria-describedby="contact-school-error">
+              <p class="contact-error" id="contact-school-error"></p>
+            </div>
+            <div class="contact-field">
+              <label for="contact-student-topic">相談内容の分類 <span class="contact-optional">任意</span></label>
+              <select id="contact-student-topic" name="topic">
+                <option value="">選択してください</option>
+                <option value="visit">活動への参加・見学</option>
+                <option value="membership">入会についての相談</option>
+                <option value="activities">活動内容についての質問</option>
+                <option value="other">その他</option>
+              </select>
+            </div>
+          </fieldset>
+          <fieldset class="contact-fields contact-extra" data-contact-category="partner" aria-label="社会人・企業・団体の方のご相談" hidden disabled>
+            <div class="contact-field">
+              <label for="contact-organization">所属・団体名 <span class="contact-optional">任意</span></label>
+              <input id="contact-organization" name="organization" type="text" autocomplete="organization" maxlength="150" aria-describedby="contact-organization-error">
+              <p class="contact-error" id="contact-organization-error"></p>
+            </div>
+            <div class="contact-field">
+              <label for="contact-partner-topic">相談内容の分類 <span class="contact-optional">任意</span></label>
+              <select id="contact-partner-topic" name="topic">
+                <option value="">選択してください</option>
+                <option value="development">システム開発・DX・AI活用のご相談</option>
+                <option value="talk">登壇・講演</option>
+                <option value="exchange">学生との交流</option>
+                <option value="project">イベント・共同企画</option>
+                <option value="other">その他の連携・相談</option>
+              </select>
+            </div>
+          </fieldset>
+          <div class="contact-field contact-message">
+            <label for="contact-message">メッセージ <span class="contact-required">必須</span></label>
+            <textarea id="contact-message" name="message" rows="6" maxlength="3000" required aria-describedby="contact-message-hint contact-message-error"></textarea>
+            <p class="contact-hint" id="contact-message-hint">相談したいことをお書きください。</p>
+            <p class="contact-error" id="contact-message-error"></p>
+          </div>
+          <div class="contact-actions">
+            <button class="contact-check" type="submit">入力内容を確認する <span aria-hidden="true">→</span></button>
+            <p class="contact-hint">このボタンで送信されることはありません。</p>
+          </div>
+        </fieldset>
+        <p id="contact-result" class="contact-result" role="status"></p><section id="contact-review" aria-labelledby="review-title" hidden><h3 id="review-title" tabindex="-1">入力内容の確認</h3><p>プレビューです。入力内容は送信されません。</p><dl class="outline"></dl><button type="button" class="contact-check" id="contact-edit">入力画面に戻る</button></section>
+      </form></div></section><div class="next"><div><span class="k">KEEP EXPLORING</span><strong>About.</strong></div><a href="about.html">団体について ↗</a></div><footer><a class="logo" href="index.html">∴やる<small>YUENI YARU</small></a><small>東京理科大学 学生サークル<br>© ∴やる</small><a href="#top" class="k">TOP ↑</a></footer></main></div></div></body></html>
