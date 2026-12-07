@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="大手IT企業を想定し、1,470人分の従業員データを分析。機械学習を活用した離職予測モデルを構築し、データに基づく経営改善施策や費用対効果の試算を行いました。"
+    />
+    <title>AI・データ分析を活用した経営改善提案｜∴やる</title>
+    <link rel="stylesheet" href="assets/site.css" />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="stylesheet" href="assets/content.css" />
+  </head>
+  <body id="top" class="detail-page project-page">
+    <div id="yt">
+      <a class="skip-link" href="#main-content">本文へ移動</a>
+      <header class="site-header">
+        <a href="index.html" class="logo" aria-label="∴やる ホーム">∴やる</a>
+        <nav class="site-nav" aria-label="メインナビゲーション">
+          <div class="nav-pages">
+            <a href="about.html">About</a>
+            <a href="activity.html">Activity</a>
+            <a href="works.html" aria-current="location">Works</a>
+            <a href="news.html">News</a>
+          </div>
+          <a class="head-contact" href="contact.html">Contact</a>
+        </nav>
+      </header>
+      <main id="main-content" tabindex="-1">
+        <div class="project-masthead">
+          <header class="intro project-intro wrap">
+            <a class="detail-link back-to-list" href="works.html#projects">Worksの実績一覧へ戻る</a>
+            <p class="eyebrow">メンバー個人・チームの成果 / AI・データサイエンス・経営分析</p>
+            <h1>AI・データ分析を<wbr />活用した<wbr />経営改善提案</h1>
+            <p class="project-lead">データから、離職を防ぐ打ち手を導く。</p>
+            <p class="lead">
+              大手IT企業を想定し、1,470人分の従業員データを分析。機械学習を活用した離職予測モデルを構築し、データに基づく経営改善施策や費用対効果の試算を行いました。
+            </p>
+          </header>
+        </div>
+        <div class="project-content wrap">
+          <section class="project-section project-context" aria-labelledby="context-title">
+            <h2 id="context-title">取り組みの概要</h2>
+            <div>
+              <p>
+                GCI 2026 Summer
+                最終課題として取り組んだ、想定企業（米国大手IT企業を想定）に対する分析・事業提案です。
+              </p>
+              <p>専門人材の離職は、採用・育成コストの増加やプロジェクトの遅延に直結します。</p>
+              <ul class="">
+                <li>データ分析・可視化</li>
+                <li>機械学習による予測モデルの構築</li>
+                <li>統計的な仮説検証</li>
+                <li>経営改善施策の提案</li>
+                <li>費用対効果の分析</li>
+              </ul>
+            </div>
+          </section>
+          <section class="project-section" aria-labelledby="metrics-title">
+            <h2 id="metrics-title">分析結果</h2>
+            <dl class="project-metrics">
+              <div>
+                <dt>分析対象</dt>
+                <dd>1,470<span>人</span></dd>
+              </div>
+              <div>
+                <dt>ROC-AUC</dt>
+                <dd>0.8273<span></span></dd>
+              </div>
+              <div>
+                <dt>離職者捕捉率</dt>
+                <dd>62.2<span>%</span></dd>
+              </div>
+              <div>
+                <dt>推定純便益</dt>
+                <dd>約1,900<span>万円</span></dd>
+              </div>
+              <div>
+                <dt>推定ROI</dt>
+                <dd>46.7<span>%</span></dd>
+              </div>
+            </dl>
+            <p class="muted">
+              推定純便益・推定ROIは、離職防止率10%などの仮定に基づくシミュレーション結果であり、実際の導入成果ではありません。ROC-AUCは5分割交差検証の平均値、離職者捕捉率はリスク上位20%を抽出した場合の値です。
+            </p>
+          </section>
+          <section class="project-section" aria-labelledby="charts-title">
+            <h2 id="charts-title">分析結果の内訳</h2>
+            <div class="analysis-charts">
+              <figure class="analysis-chart">
+                <h3>支援対象の割合と推定純便益</h3>
+                <p>
+                  離職リスク上位の何%に支援を行うかを変えたときの推定純便益（シミュレーション）。上位20%で最大となった。
+                </p>
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col">支援対象の割合（全従業員に対する%）</th>
+                      <th scope="col">推定純便益（百万円）</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row">5%</th>
+                      <td>
+                        <div class="chart-cell">
+                          <span class="chart-bar" style="--bar: 40.5%" aria-hidden="true"></span
+                          ><span>8.1百万円</span>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row">10%</th>
+                      <td>
+                        <div class="chart-cell">
+                          <span class="chart-bar" style="--bar: 67.5%" aria-hidden="true"></span
+                          ><span>13.5百万円</span>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row">15%</th>
+                      <td>
+                        <div class="chart-cell">
+                          <span
+                            class="chart-bar"
+                            style="--bar: 85.50000000000001%"
+                            aria-hidden="true"
+                          ></span
+                          ><span>17.1百万円</span>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr class="chart-highlight">
+                      <th scope="row">20%</th>
+                      <td>
+                        <div class="chart-cell">
+                          <span class="chart-bar" style="--bar: 95%" aria-hidden="true"></span
+                          ><span>19.0百万円</span>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row">25%</th>
+                      <td>
+                        <div class="chart-cell">
+                          <span class="chart-bar" style="--bar: 82%" aria-hidden="true"></span
+                          ><span>16.4百万円</span>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row">30%</th>
+                      <td>
+                        <div class="chart-cell">
+                          <span class="chart-bar" style="--bar: 82%" aria-hidden="true"></span
+                          ><span>16.4百万円</span>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row">35%</th>
+                      <td>
+                        <div class="chart-cell">
+                          <span class="chart-bar" style="--bar: 68%" aria-hidden="true"></span
+                          ><span>13.6百万円</span>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row">40%</th>
+                      <td>
+                        <div class="chart-cell">
+                          <span class="chart-bar" style="--bar: 63.5%" aria-hidden="true"></span
+                          ><span>12.7百万円</span>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row">45%</th>
+                      <td>
+                        <div class="chart-cell">
+                          <span
+                            class="chart-bar"
+                            style="--bar: 55.99999999999999%"
+                            aria-hidden="true"
+                          ></span
+                          ><span>11.2百万円</span>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row">50%</th>
+                      <td>
+                        <div class="chart-cell">
+                          <span class="chart-bar" style="--bar: 30%" aria-hidden="true"></span
+                          ><span>6.0百万円</span>
+                        </div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+                <figcaption>GCI 2026 Summer 最終課題レポートの試算結果より作成</figcaption>
+              </figure>
+              <figure class="analysis-chart">
+                <h3>予測モデルの比較（ROC-AUC）</h3>
+                <p>
+                  4種類のモデルを5分割交差検証で比較し、ROC-AUCが最も高く解釈もしやすいロジスティック回帰を採用した。
+                </p>
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col">予測モデル</th>
+                      <th scope="col">ROC-AUC</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="chart-highlight">
+                      <th scope="row">ロジスティック回帰</th>
+                      <td>
+                        <div class="chart-cell">
+                          <span class="chart-bar" style="--bar: 82.73%" aria-hidden="true"></span
+                          ><span>0.8273</span>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row">LightGBM</th>
+                      <td>
+                        <div class="chart-cell">
+                          <span class="chart-bar" style="--bar: 82.09%" aria-hidden="true"></span
+                          ><span>0.8209</span>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row">ランダムフォレスト</th>
+                      <td>
+                        <div class="chart-cell">
+                          <span class="chart-bar" style="--bar: 81.87%" aria-hidden="true"></span
+                          ><span>0.8187</span>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row">ベースライン</th>
+                      <td>
+                        <div class="chart-cell">
+                          <span class="chart-bar" style="--bar: 50%" aria-hidden="true"></span
+                          ><span>0.5000</span>
+                        </div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+                <figcaption>GCI 2026 Summer 最終課題レポートの検証結果より作成</figcaption>
+              </figure>
+            </div>
+          </section>
+
+          <p class="return-to-list">
+            <a class="detail-link" href="works.html#projects">Worksの実績一覧へ戻る</a>
+          </p>
+        </div>
+      </main>
+      <footer class="site-footer">
+        <div class="footer-identity">
+          <a href="index.html" class="logo" aria-label="∴やる ホーム">∴やる</a>
+          <small>東京理科大学の学生を中心としたサークル<br />© ∴やる</small>
+        </div>
+        <nav aria-label="フッターナビゲーション">
+          <a href="about.html">About</a>
+          <a href="activity.html">Activity</a>
+          <a href="works.html" aria-current="location">Works</a>
+          <a href="news.html">News</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+        <a href="#top" class="k top-link">ページ上部へ <span aria-hidden="true">↑</span></a>
+      </footer>
+    </div>
+  </body>
+</html>

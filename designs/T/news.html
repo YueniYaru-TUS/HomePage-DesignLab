@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="∴やるの活動やイベントについてのお知らせ。" />
+    <title>News｜∴やる</title>
+    <link rel="stylesheet" href="assets/site.css" />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="stylesheet" href="assets/content.css" />
+    <script src="assets/news-preview.js" defer=""></script>
+  </head>
+  <body id="top" class="detail-page page-news">
+    <div id="yt">
+      <a class="skip-link" href="#main-content">本文へ移動</a>
+      <header class="site-header">
+        <a href="index.html" class="logo" aria-label="∴やる ホーム">∴やる</a>
+        <nav class="site-nav" aria-label="メインナビゲーション">
+          <div class="nav-pages">
+            <a href="about.html">About</a>
+            <a href="activity.html">Activity</a>
+            <a href="works.html">Works</a>
+            <a href="news.html" aria-current="page">News</a>
+          </div>
+          <a class="head-contact" href="contact.html">Contact</a>
+        </nav>
+      </header>
+      <main id="main-content" tabindex="-1">
+        <header class="intro news-intro wrap">
+          <p class="eyebrow">NEWS</p>
+          <h1>お知らせ</h1>
+          <p class="lead">イベントの開催案内、活動記録、noteの記事をお届けするページです。</p>
+        </header>
+        <div class="news-layout wrap">
+          <nav class="section-index" aria-labelledby="news-index" hidden="">
+            <h2 class="eyebrow" id="news-index">カテゴリ索引</h2>
+            <button type="button" data-news-filter="all" aria-pressed="true">すべて</button
+            ><button type="button" data-news-filter="event" aria-pressed="false">イベント</button
+            ><button type="button" data-news-filter="report" aria-pressed="false">活動記録</button
+            ><button type="button" data-news-filter="blog" aria-pressed="false">
+              note・読みもの
+            </button>
+          </nav>
+          <section class="news-list" aria-labelledby="articles">
+            <h2 id="articles">記事一覧</h2>
+            <p class="muted news-preview-notice">
+              公式の記事は準備中です。以下はデザイン確認用の掲載例です。
+            </p>
+            <p class="news-count muted" role="status" hidden=""></p>
+            <ul class="news-preview-items">
+              <li class="news-preview-row has-image" data-news-entry="blog">
+                <div class="news-meta">
+                  <time datetime="2026-12-07">2026.12.07</time><span>note・読みもの</span>
+                </div>
+                <div class="news-preview-image">
+                  <img
+                    src="assets/achievements/webcontest-desktop.webp"
+                    alt="水滴をモチーフにした立体的なビジュアルを配置したWebサイトのトップページ（PC表示）"
+                    width="1600"
+                    height="981"
+                    decoding="async"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="news-preview-copy">
+                  <p class="sample-label">デザイン確認用の掲載例</p>
+                  <h3><a href="news-work-preview.html">制作実績の紹介記事</a></h3>
+                  <p>
+                    Webコンテストの受賞作品を題材に、図版と概要を組み合わせた記事の表示を確認できます。
+                  </p>
+                </div>
+              </li>
+              <li class="news-preview-row" data-news-entry="event">
+                <div class="news-meta">
+                  <time datetime="2026-12-01">2026.12.01</time><span>イベント</span>
+                </div>
+
+                <div class="news-preview-copy">
+                  <p class="sample-label">デザイン確認用の掲載例</p>
+                  <h3><a href="news-event-preview.html">交流会の開催案内</a></h3>
+                  <p>学生同士の交流会を題材に、画像を使わない案内記事の表示を確認できます。</p>
+                </div>
+              </li>
+            </ul>
+            <p class="news-preview-empty" data-news-empty="" hidden="">
+              このカテゴリに掲載中の記事はありません。
+            </p>
+          </section>
+        </div>
+      </main>
+      <footer class="site-footer">
+        <div class="footer-identity">
+          <a href="index.html" class="logo" aria-label="∴やる ホーム">∴やる</a>
+          <small>東京理科大学の学生を中心としたサークル<br />© ∴やる</small>
+        </div>
+        <nav aria-label="フッターナビゲーション">
+          <a href="about.html">About</a>
+          <a href="activity.html">Activity</a>
+          <a href="works.html">Works</a>
+          <a href="news.html" aria-current="page">News</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+        <a href="#top" class="k top-link">ページ上部へ <span aria-hidden="true">↑</span></a>
+      </footer>
+    </div>
+  </body>
+</html>
