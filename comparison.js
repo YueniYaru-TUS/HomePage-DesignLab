@@ -1,0 +1,243 @@
+const designs = new Map([
+  ['M', '交わる、動き出す。'],
+  ['N', '重なり合う紙面'],
+  ['O', '一本の線から'],
+  ['P', '思考の展覧会'],
+  ['Q', 'ことばが、形になる。'],
+  ['R', '交差する余白'],
+  ['S', 'アイデアの集まる机'],
+  ['T', '静と動'],
+  ['U', '対話する二つの画面'],
+]);
+const pages = new Map([
+  ['index', 'HOME'],
+  ['about', 'About'],
+  ['activity', 'Activity'],
+  ['works', 'Works'],
+  ['news', 'News'],
+  ['contact', 'Contact'],
+]);
+const sizes = {
+  desktop: { width: 1280, height: 800 },
+  mobile: { width: 390, height: 720 },
+};
+const storagePrefix = 'yueni-yaru.design-lab.review.v1';
+const selected = new Set(['M', 'N']);
+const cards = new Map();
+const panels = new Map();
+const drafts = new Map();
+const maxSelected = 3;
+let page = 'index';
+let viewport = 'desktop';
+let view = 'compare';
+
+const catalog = document.querySelector('#designs');
+const pageOptions = document.querySelector('#pages');
+const viewSelect = document.querySelector('#view');
+const panelList = document.querySelector('#panels');
+const selectionHelp = document.querySelector('#selection-help');
+const viewSummary = document.querySelector('#view-summary');
+const template = document.querySelector('#panel-template');
+const viewportButtons = document.querySelectorAll('[data-viewport]');
+
+function makeButton(text) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.textContent = text;
+  return button;
+}
+
+function updateSelection(message = '') {
+  for (const [id, button] of cards) {
+    button.setAttribute('aria-pressed', selected.has(id));
+  }
+  selectionHelp.textContent = message || `選択中 ${selected.size}件 ／ 最大${maxSelected}件`;
+  const options = [...selected].map(id => new Option(`${id}案のみ`, id));
+  if (selected.size > 1) {
+    options.unshift(new Option('並列比較', 'compare'));
+  }
+  if (!options.some(option => option.value === view)) {
+    view = options[0].value;
+  }
+  viewSelect.replaceChildren(...options);
+  viewSelect.value = view;
+  renderPanels();
+}
+
+function toggleDesign(id) {
+  if (selected.has(id)) {
+    if (selected.size === 1) {
+      selectionHelp.textContent = 'プレビューする案を1件以上選んでください。';
+      return;
+    }
+    selected.delete(id);
+  } else {
+    if (selected.size === maxSelected) {
+      selectionHelp.textContent = '選択は最大3件です。追加するには、選択中の案を1件解除してください。';
+      return;
+    }
+    selected.add(id);
+    if (selected.size === 2) view = 'compare';
+  }
+  updateSelection();
+}
+
+function getReview(key) {
+  if (drafts.has(key)) return drafts.get(key);
+  try {
+    const review = JSON.parse(localStorage.getItem(key));
+    return {
+      rating: ['1', '2', '3', '4', '5'].includes(review?.rating) ? review.rating : '',
+      note: typeof review?.note === 'string' ? review.note : '',
+    };
+  } catch {
+    return { rating: '', note: '' };
+  }
+}
+
+function reviewStatus(panel, message, failed = false) {
+  panel.status.textContent = message;
+  panel.status.toggleAttribute('data-error', failed);
+}
+
+function saveReview(panel) {
+  const review = { rating: panel.rating.value, note: panel.note.value };
+  try {
+    if (review.rating || review.note) {
+      localStorage.setItem(panel.reviewKey, JSON.stringify(review));
+    } else {
+      localStorage.removeItem(panel.reviewKey);
+    }
+    drafts.delete(panel.reviewKey);
+    reviewStatus(panel, 'このブラウザーに保存しました');
+  } catch {
+    drafts.set(panel.reviewKey, review);
+    reviewStatus(panel, '保存できませんでした。入力は再読み込みまで保持されます。', true);
+  }
+}
+
+function fitFrame(panel) {
+  const { width, height } = sizes[viewport];
+  const available = panel.stage.clientWidth;
+  if (!available) return;
+  const scale = Math.min(1, available / width);
+  panel.space.style.width = `${width * scale}px`;
+  panel.space.style.height = `${height * scale}px`;
+  panel.frame.style.width = `${width}px`;
+  panel.frame.style.height = `${height}px`;
+  panel.frame.style.transform = `scale(${scale})`;
+}
+
+const stageObserver = new ResizeObserver(entries => {
+  for (const { target } of entries) {
+    const panel = panels.get(target.dataset.design);
+    if (panel) fitFrame(panel);
+  }
+});
+
+function createPanel(id, before) {
+  const element = template.content.firstElementChild.cloneNode(true);
+  const panel = {
+    element,
+    link: element.querySelector('.page-link'),
+    frame: element.querySelector('iframe'),
+    space: element.querySelector('.frame-space'),
+    stage: element.querySelector('.stage'),
+    rating: element.querySelector('.rating'),
+    note: element.querySelector('textarea'),
+    status: element.querySelector('.save-status'),
+  };
+  const heading = element.querySelector('h3');
+  heading.id = `heading-${id}`;
+  heading.textContent = `${id}案 ｜ ${designs.get(id)}`;
+  element.setAttribute('aria-labelledby', heading.id);
+  panel.stage.dataset.design = id;
+  panel.rating.addEventListener('change', () => saveReview(panel));
+  panel.note.addEventListener('input', () => saveReview(panel));
+  panels.set(id, panel);
+  panelList.insertBefore(element, before);
+  stageObserver.observe(panel.stage);
+  return panel;
+}
+
+function showPage(panel, id) {
+  const path = `designs/${id}/${page}.html`;
+  if (panel.link.getAttribute('href') === path) return;
+  const label = `${id}案の${pages.get(page)}`;
+  panel.link.href = path;
+  panel.link.setAttribute('aria-label', `${label}を別タブで開く`);
+  panel.frame.title = label;
+  panel.frame.src = path;
+  panel.reviewKey = `${storagePrefix}.${id}.${page}`;
+  const review = getReview(panel.reviewKey);
+  panel.rating.value = review.rating;
+  panel.note.value = review.note;
+  if (drafts.has(panel.reviewKey)) {
+    reviewStatus(panel, '保存できませんでした。入力は再読み込みまで保持されます。', true);
+  } else {
+    reviewStatus(panel, review.rating || review.note ? 'このブラウザーに保存済み' : '評価とメモは案・ページごとに自動保存');
+  }
+}
+
+function renderPanels() {
+  const visible = view === 'compare' ? [...selected] : [view];
+  for (const [id, panel] of panels) {
+    if (visible.includes(id)) continue;
+    stageObserver.unobserve(panel.stage);
+    panel.element.remove();
+    panels.delete(id);
+  }
+  let before = null;
+  for (const id of [...visible].reverse()) {
+    const panel = panels.get(id) ?? createPanel(id, before);
+    showPage(panel, id);
+    fitFrame(panel);
+    before = panel.element;
+  }
+  viewSummary.textContent = `${visible.join(' / ')} ・ ${pages.get(page)} ・ ${sizes[viewport].width} px`;
+}
+
+for (const [id, title] of designs) {
+  const item = document.createElement('li');
+  const button = makeButton('');
+  const code = document.createElement('strong');
+  const name = document.createElement('span');
+  code.textContent = id;
+  name.textContent = title;
+  button.append(code, name);
+  button.className = 'design-option';
+  button.setAttribute('aria-label', `${id}案 ${title}`);
+  button.addEventListener('click', () => toggleDesign(id));
+  cards.set(id, button);
+  item.append(button);
+  catalog.append(item);
+}
+
+for (const [id, label] of pages) {
+  const button = makeButton(label);
+  button.setAttribute('aria-pressed', id === page);
+  button.addEventListener('click', () => {
+    page = id;
+    for (const option of pageOptions.children) {
+      option.setAttribute('aria-pressed', option === button);
+    }
+    renderPanels();
+  });
+  pageOptions.append(button);
+}
+
+for (const button of viewportButtons) {
+  button.addEventListener('click', () => {
+    viewport = button.dataset.viewport;
+    for (const option of viewportButtons) {
+      option.setAttribute('aria-pressed', option === button);
+    }
+    renderPanels();
+  });
+}
+viewSelect.addEventListener('change', () => {
+  view = viewSelect.value;
+  renderPanels();
+});
+
+updateSelection();

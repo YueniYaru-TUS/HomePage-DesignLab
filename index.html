@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>∴やる Design Lab</title>
+  <link rel="stylesheet" href="comparison.css">
+  <script src="comparison.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <h1>∴やる <span>Design Lab</span></h1>
+      <a href="#previews">プレビューへ ↓</a>
+    </div>
+  </header>
+  <main class="container">
+    <section aria-labelledby="catalog-title">
+      <div class="section-heading">
+        <h2 id="catalog-title">デザイン案</h2>
+        <p id="selection-help" role="status" aria-live="polite"></p>
+      </div>
+      <ul id="designs" class="design-list" aria-describedby="selection-help"></ul>
+    </section>
+    <section class="comparison" aria-labelledby="preview-title">
+      <div class="section-heading" id="previews">
+        <h2 id="preview-title">プレビュー</h2>
+        <p id="view-summary"></p>
+      </div>
+      <div class="toolbar">
+        <fieldset>
+          <legend>ページ</legend>
+          <div id="pages" class="segments"></div>
+        </fieldset>
+        <fieldset>
+          <legend>画面幅</legend>
+          <div class="segments">
+            <button type="button" data-viewport="desktop" aria-pressed="true">PC</button>
+            <button type="button" data-viewport="mobile" aria-pressed="false">スマホ</button>
+          </div>
+        </fieldset>
+        <label class="view-control" for="view">
+          表示
+          <select id="view"></select>
+        </label>
+      </div>
+      <div id="panels" class="panels"></div>
+    </section>
+    <noscript>比較ページを使うには、ブラウザーでJavaScriptを有効にしてください。</noscript>
+  </main>
+  <template id="panel-template">
+    <article class="panel">
+      <header class="panel-heading">
+        <h3></h3>
+        <a class="page-link" target="_blank" rel="noopener">実ページを開く ↗</a>
+      </header>
+      <div class="stage"><div class="frame-space"><iframe></iframe></div></div>
+      <div class="review">
+        <label>評価
+          <select class="rating">
+            <option value="">未評価</option>
+            <option value="5">5</option>
+            <option value="4">4</option>
+            <option value="3">3</option>
+            <option value="2">2</option>
+            <option value="1">1</option>
+          </select>
+        </label>
+        <label>メモ
+          <textarea rows="2" placeholder="このページで気づいたこと"></textarea>
+        </label>
+        <p class="save-status" role="status"></p>
+      </div>
+    </article>
+  </template>
+</body>
+</html>
