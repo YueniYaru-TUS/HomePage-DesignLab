@@ -1,4 +1,5 @@
 const designs = new Map([
+  ['current', '公式サイト'],
   ['M', '交わる、動き出す。'],
   ['N', '重なり合う紙面'],
   ['O', '一本の線から'],
@@ -17,6 +18,14 @@ const pages = new Map([
   ['news', 'News'],
   ['contact', 'Contact'],
 ]);
+const currentPages = {
+  index: 'https://yueniyaru.com/',
+  about: 'https://yueniyaru.com/about.html',
+  activity: 'https://yueniyaru.com/activity.html',
+  works: 'https://yueniyaru.com/achievements.html',
+  news: 'https://yueniyaru.com/news.html',
+  contact: 'https://yueniyaru.com/connect/',
+};
 const sizes = {
   desktop: { width: 1280, height: 800 },
   mobile: { width: 390, height: 720 },
@@ -47,12 +56,16 @@ function makeButton(text) {
   return button;
 }
 
+function designLabel(id) {
+  return id === 'current' ? '現行' : `${id}案`;
+}
+
 function updateSelection(message = '') {
   for (const [id, button] of cards) {
     button.setAttribute('aria-pressed', selected.has(id));
   }
   selectionHelp.textContent = message || `選択中 ${selected.size}件 ／ 最大${maxSelected}件`;
-  const options = [...selected].map(id => new Option(`${id}案のみ`, id));
+  const options = [...selected].map(id => new Option(`${designLabel(id)}のみ`, id));
   if (selected.size > 1) {
     options.unshift(new Option('並列比較', 'compare'));
   }
@@ -149,8 +162,13 @@ function createPanel(id, before) {
   };
   const heading = element.querySelector('h3');
   heading.id = `heading-${id}`;
-  heading.textContent = `${id}案 ｜ ${designs.get(id)}`;
+  heading.textContent = `${designLabel(id)} ｜ ${designs.get(id)}`;
   element.setAttribute('aria-labelledby', heading.id);
+  if (id === 'current') {
+    panel.frame.setAttribute('sandbox', 'allow-scripts allow-same-origin');
+    panel.frame.referrerPolicy = 'no-referrer';
+    panel.link.textContent = '公式サイトで開く ↗';
+  }
   panel.stage.dataset.design = id;
   panel.rating.addEventListener('change', () => saveReview(panel));
   panel.note.addEventListener('input', () => saveReview(panel));
@@ -161,9 +179,9 @@ function createPanel(id, before) {
 }
 
 function showPage(panel, id) {
-  const path = `designs/${id}/${page}.html`;
+  const path = id === 'current' ? currentPages[page] : `designs/${id}/${page}.html`;
   if (panel.link.getAttribute('href') === path) return;
-  const label = `${id}案の${pages.get(page)}`;
+  const label = `${designLabel(id)}の${pages.get(page)}`;
   panel.link.href = path;
   panel.link.setAttribute('aria-label', `${label}を別タブで開く`);
   panel.frame.title = label;
@@ -194,7 +212,7 @@ function renderPanels() {
     fitFrame(panel);
     before = panel.element;
   }
-  viewSummary.textContent = `${visible.join(' / ')} ・ ${pages.get(page)} ・ ${sizes[viewport].width} px`;
+  viewSummary.textContent = `${visible.map(id => id === 'current' ? '現行' : id).join(' / ')} ・ ${pages.get(page)} ・ ${sizes[viewport].width} px`;
 }
 
 for (const [id, title] of designs) {
@@ -202,11 +220,11 @@ for (const [id, title] of designs) {
   const button = makeButton('');
   const code = document.createElement('strong');
   const name = document.createElement('span');
-  code.textContent = id;
+  code.textContent = id === 'current' ? '現行' : id;
   name.textContent = title;
   button.append(code, name);
   button.className = 'design-option';
-  button.setAttribute('aria-label', `${id}案 ${title}`);
+  button.setAttribute('aria-label', `${designLabel(id)} ${title}`);
   button.addEventListener('click', () => toggleDesign(id));
   cards.set(id, button);
   item.append(button);
