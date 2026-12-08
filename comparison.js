@@ -1,5 +1,7 @@
 const designs = new Map([
   ['current', '公式サイト'],
+  ['first', '第一案'],
+  ['second', '第二案'],
   ['M', '交わる、動き出す。'],
   ['N', '重なり合う紙面'],
   ['O', '一本の線から'],
@@ -18,14 +20,36 @@ const pages = new Map([
   ['news', 'News'],
   ['contact', 'Contact'],
 ]);
-const currentPages = {
-  index: 'https://yueniyaru.com/',
-  about: 'https://yueniyaru.com/about.html',
-  activity: 'https://yueniyaru.com/activity.html',
-  works: 'https://yueniyaru.com/achievements.html',
-  news: 'https://yueniyaru.com/news.html',
-  contact: 'https://yueniyaru.com/connect/',
+const officialOrigin = 'https://yueniyaru.com';
+const currentPaths = {
+  index: '/',
+  about: '/about.html',
+  activity: '/activity.html',
+  works: '/achievements.html',
+  news: '/news.html',
+  contact: '/connect/',
 };
+const officialSites = new Map([
+  ['current', { label: '現行', paths: currentPaths }],
+  ['first', {
+    label: '小改変',
+    paths: {
+      index: '/design-preview/first.html',
+      about: '/design-preview/first-about.html',
+      activity: '/design-preview/first-activity.html',
+      works: '/design-preview/first-achievements.html',
+    },
+  }],
+  ['second', {
+    label: '中改変',
+    paths: {
+      index: '/design-preview/second.html',
+      about: '/design-preview/second-about.html',
+      activity: '/design-preview/second-activity.html',
+      works: '/design-preview/second-achievements.html',
+    },
+  }],
+]);
 const sizes = {
   desktop: { width: 1280, height: 800 },
   mobile: { width: 390, height: 720 },
@@ -57,7 +81,7 @@ function makeButton(text) {
 }
 
 function designLabel(id) {
-  return id === 'current' ? '現行' : `${id}案`;
+  return officialSites.get(id)?.label ?? `${id}案`;
 }
 
 function updateSelection(message = '') {
@@ -152,6 +176,7 @@ function createPanel(id, before) {
   const element = template.content.firstElementChild.cloneNode(true);
   const panel = {
     element,
+    heading: element.querySelector('h3'),
     link: element.querySelector('.page-link'),
     frame: element.querySelector('iframe'),
     space: element.querySelector('.frame-space'),
@@ -160,11 +185,9 @@ function createPanel(id, before) {
     note: element.querySelector('textarea'),
     status: element.querySelector('.save-status'),
   };
-  const heading = element.querySelector('h3');
-  heading.id = `heading-${id}`;
-  heading.textContent = `${designLabel(id)} ｜ ${designs.get(id)}`;
-  element.setAttribute('aria-labelledby', heading.id);
-  if (id === 'current') {
+  panel.heading.id = `heading-${id}`;
+  element.setAttribute('aria-labelledby', panel.heading.id);
+  if (officialSites.has(id)) {
     panel.frame.setAttribute('sandbox', 'allow-scripts allow-same-origin');
     panel.frame.referrerPolicy = 'no-referrer';
     panel.link.textContent = '公式サイトで開く ↗';
@@ -179,9 +202,15 @@ function createPanel(id, before) {
 }
 
 function showPage(panel, id) {
-  const path = id === 'current' ? currentPages[page] : `designs/${id}/${page}.html`;
+  const official = officialSites.get(id);
+  const shared = official && !official.paths[page];
+  const path = official
+    ? officialOrigin + (official.paths[page] ?? currentPaths[page])
+    : `designs/${id}/${page}.html`;
   if (panel.link.getAttribute('href') === path) return;
-  const label = `${designLabel(id)}の${pages.get(page)}`;
+  const sharedLabel = shared ? '（公式共通）' : '';
+  const label = `${designLabel(id)}の${pages.get(page)}${sharedLabel}`;
+  panel.heading.textContent = `${designLabel(id)} ｜ ${designs.get(id)}${sharedLabel}`;
   panel.link.href = path;
   panel.link.setAttribute('aria-label', `${label}を別タブで開く`);
   panel.frame.title = label;
@@ -212,7 +241,8 @@ function renderPanels() {
     fitFrame(panel);
     before = panel.element;
   }
-  viewSummary.textContent = `${visible.map(id => id === 'current' ? '現行' : id).join(' / ')} ・ ${pages.get(page)} ・ ${sizes[viewport].width} px`;
+  const names = visible.map(id => officialSites.get(id)?.label ?? id);
+  viewSummary.textContent = `${names.join(' / ')} ・ ${pages.get(page)} ・ ${sizes[viewport].width} px`;
 }
 
 for (const [id, title] of designs) {
@@ -220,7 +250,7 @@ for (const [id, title] of designs) {
   const button = makeButton('');
   const code = document.createElement('strong');
   const name = document.createElement('span');
-  code.textContent = id === 'current' ? '現行' : id;
+  code.textContent = officialSites.get(id)?.label ?? id;
   name.textContent = title;
   button.append(code, name);
   button.className = 'design-option';
